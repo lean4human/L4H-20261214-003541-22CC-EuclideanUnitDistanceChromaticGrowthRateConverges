@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "dist x x 为零，因此没有自环。距离交换律给出邻接的对称性。自然数图族在零维只有一个无边顶点。",
+      "clause": "en-graph",
+      "conclusion": "给出每个维数的单位距离图，距离恰等于一是邻接的充要条件。这一定义决定以后各维色数的计算对象。",
+      "definitions": "EuclideanSpace ℝ (Fin n) 以恰好 n 个实坐标和欧氏度量表示整个空间，邻接谓词逐字使用 dist x y = 1。",
+      "dependencies": "图的语义依赖 Mathlib 的欧氏空间度量和 SimpleGraph。代码仅用 dist_comm 为单位距离关系提供对称性。",
+      "hypotheses": "只固定实数域、有限维数和通常欧氏距离。顶点自由取全空间的点，原文无需对点的坐标或位置作额外假设。",
+      "nonvacuity": "对每个正维数，零向量与任一坐标的单位向量都在顶点集中，且二者距离恰为一，所以至少有一条边。",
+      "quantifiers": "题面按每个正整数 n 定义一张图。Lean 的 G 是以自然数 n 为参量的图族，Adj 的两个顶点可取该维空间内的任意点。",
+      "scope_and_credit": "Erdős 在 1981 年第一节第 5 项把全部点取为顶点，并把基础着色问题归功于 Hadwiger 和 Nelson。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零维只含一个点。维数一时直线上的点距离一给出真实边，维数二时得到平面的 Hadwiger–Nelson 问题。",
+      "clause": "zh-graph",
+      "conclusion": "中文与英文定义同一图族。相距小于一或大于一的顶点之间都没有由这一关系产生的边。",
+      "definitions": "中文的整个实欧氏空间对应 EuclideanSpace ℝ (Fin n)。恰在距离为一时相邻直接对应等式谓词 Adj。",
+      "dependencies": "Mathlib 的 Fin n 决定坐标个数，EuclideanSpace 决定度量，SimpleGraph 将对称的单位距离关系解释为图。",
+      "hypotheses": "维数为正的自然语言约定覆盖极限中的全部正指标。Lean 将序列延伸到零并用 atTop 取尾部。",
+      "nonvacuity": "正维下坐标单位向量和零向量构成具体相邻点。比较任意两点时，欧氏距离是真实的二范数距离。",
+      "quantifiers": "中文的每个正整数约束维数。Adj 的 x 和 y 由该维图的顶点类型决定，关系适用于任意两点。",
+      "scope_and_credit": "中文保留了 Erdős 的全空间图定义。相邻的高围长平面子图问题另有条件，属于原文随后提出的另一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空顶点集才可能用零色，此题的每个维数至少有零向量。零维单点可以一色，并且零指标对极限无影响。",
+      "clause": "en-colors",
+      "conclusion": "Lean 的实数底数等于原文的整数色数，作为 n 次根的底数。正维中有边，故这个底数至少为二。",
+      "definitions": "Mathlib 在扩展自然数中取可着色自然数的下确界。有限可着色时，下确界是最少颜色数，toNat 后转为同值实数。",
+      "dependencies": "固定 Formal Conjectures 所用 Mathlib 的 Coloring.valid 说明相邻异色，chromaticNumber_ne_top_iff_exists 将有限性和有限着色联系起来。",
+      "hypotheses": "每个有限正维都有有限正常着色，见立方格剩余类构造。着色只要求任何相邻顶点异色。",
+      "nonvacuity": "用足够小的半开立方格铺满整个空间，并按各轴格子编号的有限剩余类着色，即得一个可行的有限色数。",
+      "quantifiers": "色数对每个固定 n 在所有有限调色板大小中取最小可行值。某个大小可行表示存在从全空间的顶点到该调色板的正常着色。",
+      "scope_and_credit": "原文使用 L_n 表示普通图色数。以 χ(G_n) 改记保留 Hadwiger、Nelson 所提的着色对象以及 Erdős 所用的最小值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同色非相邻点可以共存。顶点总是非空，零色不可行。正维单位距离边要求至少二色。",
+      "clause": "zh-colors",
+      "conclusion": "两种语言和 Lean 最小化同一个调色板大小。自然数色数转换成实数后进入实指数运算。",
+      "definitions": "中文的正常着色就是相邻异色。chromaticNumber 先取扩展自然数值，存在有限正常着色时 toNat 精确保留其值。",
+      "dependencies": "色数的数学解释依赖有限着色使扩展自然数值低于顶元。图同态的顶点函数保留邻接，给出正常着色语义。",
+      "hypotheses": "中文假设段所述各维有限正常着色是欧氏图的已知事实，可从立方格直接构造。着色函数无需可测。",
+      "nonvacuity": "对任意正维都可给每个坐标的格子编号取有限模，所得颜色元组取值有限。半开格约定分配了每一个边界点。",
+      "quantifiers": "先固定维数 n，再在一切有限正常着色的色数中取最小值。每种着色的异色条件覆盖图的所有边。",
+      "scope_and_credit": "中文译文匹配 Erdős 在原论文定义的 L_n。指数界引用讨论的是同一普通色数，适用于全空间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "半开格确定每个边界点的唯一归属。零维由一个点和一种颜色单独覆盖，且零指标不影响正维的尾部。",
+      "clause": "en-coloring-facts",
+      "conclusion": "该构造给出每个正维的有限色板，使序列的所有正指标有通常的整数色数。使用最小值时允许任意正常着色。",
+      "definitions": "正常着色在 Mathlib 是到颜色完全图的图同态，仅保留邻接。有限色数使扩展自然数的 toNat 给出真正的最小值。",
+      "dependencies": "有限性由欧氏度量与立方铺砌得出，之后使用 chromaticNumber 的有限值语义。目标无需预设统一的着色函数。",
+      "hypotheses": "取边长 1/(2n) 的半开格，每轴格编号对 2n+2 取模。同格两点距离小于一，异格同色两点至少一轴相距大于一。",
+      "nonvacuity": "模 2n+2 的 n 元组至多给出 (2n+2) 的 n 次方种颜色，显式提供有限着色而非空候选集。",
+      "quantifiers": "对每个正维 n 存在有限色板及全空间着色。任意单位距离的两点都须异色，色板大小和着色可随维数而变。",
+      "scope_and_credit": "有限性与原文所引 Larman–Rogers 上界相容，也是索引背景中的立方格结论。计算的是普通色数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在立方格边界仍有唯一的格索引。同格距离严格小于一，异格同色至少一轴距离严格大于一。",
+      "clause": "zh-coloring-facts",
+      "conclusion": "中文所述有限性保证 toNat 得到精确的色数。允许任意满足图论条件的着色，与原问的普通色数一致。",
+      "definitions": "相邻异色即到颜色完全图的图同态。只要有一个可行的有限色板大小，色数就取所有可行大小中最小的自然数。",
+      "dependencies": "有限着色只用于理解色数转自然数，随后转实数计算根。证明存在性可用给定格长和整数模的显式构造。",
+      "hypotheses": "正常着色只要求满足邻接约束。半开格有限模着色为任意正维提供初始有限色板，故有限性可从图定义推出。",
+      "nonvacuity": "以坐标格编号余数组成的元组具有有限值域，并且不可同色的单位距离点确实存在。",
+      "quantifiers": "每个维数分别存在一个有限调色板和着色函数。对该维的任意两点，若欧氏距离等于一则颜色不同。",
+      "scope_and_credit": "原文没有加入可测限制。Davies 的文献另外讨论可测色数，并在定理 1.4、1.5 明确给出普通色数的界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 只会影响延伸序列的首项。c=1 以及小于一的实数无法充当式中的见证。对每个正维实数指数有定义。",
+      "clause": "en-limit",
+      "conclusion": "P 断言存在满足严格门槛的有限实数极限。证明提交 wishpool_solution : wishpool_target_prop，否证提交 wishpool_disproof : ¬ wishpool_target_prop。",
+      "definitions": "Real.rpow 的底是转实数后的色数，指数是实数 1/n。Tendsto 的源滤子 atTop 是自然数尾部，目标 nhds c 是实数邻域。",
+      "dependencies": "极限语义使用 Mathlib 的实数幂、自然数 atTop 和实数邻域。理解较弱的上游存在性写法还需 Frankl–Wilson 的指数下界。",
+      "hypotheses": "没有指定 c 的数值，也没有指定收敛速度。已知各维色数有限，正维的根可按通常实数运算理解。",
+      "nonvacuity": "既有指数下界使根序列的下极限大于一。现有上下界之间仍有正宽度，收敛性需要另外的论证。",
+      "quantifiers": "先存在一个全序列共用的实数 c 且 c 严格大于一。随后每个正 ε 都有阈值 N，使所有 n≥N 的根与 c 相差小于 ε。",
+      "scope_and_credit": "1981 年原问仅猜测收敛到某个大于一的常数。Davies 定理 1.5 排除 Larman–Rogers 的特定常数，其余候选仍需判断。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "删去任意有限个指标保留同一极限，所以 Lean 的 n=0 不改变中文的正整数极限。严格 c>1 与原句一致。",
+      "clause": "zh-limit",
+      "conclusion": "否定是每个 c>1 都有一个正误差，使任意尾部内仍有一项偏离 c 至少该误差。验证任一方向都能回答原问。",
+      "definitions": "中文的 n 次根等于对有限正色数作实指数 1/n。收敛对应从 Filter.atTop 到 nhds c 的函数收敛。",
+      "dependencies": "源文的指数下界还表明，如存在实极限，它必严格大于一。这个观察说明上游 parts.ii 在该背景下与本站目标等价。",
+      "hypotheses": "原文固定唯一待判断的命题形式，c 可以是任意满足 c>1 的实数。已知数值界只用于约束可能的极限。",
+      "nonvacuity": "每个正 n 的图含有单位距离边且有限可着色，所以有正的有限根。文献界可同时成立而根序列仍有不同的聚点。",
+      "quantifiers": "某个实常数意味着 c 在极限条件之外先选定。对任意误差，阈值可依赖误差，阈值以后的所有自然数指标都受约束。",
+      "scope_and_credit": "中文完整保留 Erdős 所猜测的定性极限，指数增长与特定底数另有范围，已查外部材料仅提供界及特定值的排除。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7350869c57737b8466bf4fa365fb777e21c23e346fe080462266bb9c5d48d51b",
+  "repository": "lean4human/L4H-20261214-003541-22CC-EuclideanUnitDistanceChromaticGrowthRateConverges",
+  "reviewer_operation": "site-review-tM0oJKvtOetrXeIcp9SfQcPUIA-GKR4MNBLPuNW7qa4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "对照 Erdős 1981 年论文第一节第 5 项单位距离段的定义和原句，双语与 Lean 都保留所有正整数维、整个实欧氏空间、恰好距离一、普通有限色数、同一个严格大于一的实极限及自然数尾部收敛。逐维有限着色保证 toNat 精确。将 n=0 加进全序列只改变有限前缀。原句是明确的真假命题，证明 P 或否证 ¬P 足以给出答案。原文紧邻的集合系式（2）、指数增长界、平面高围长和多距离问题各自具有不同范围。",
+  "source_digest": "54d29bc5df91d6b0763a2f7e7793bf39e2e55dddc49df4c91968fe7b31496b42",
+  "target_id": "proposition"
+}
