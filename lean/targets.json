@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-003541-22CC-EuclideanUnitDistanceChromaticGrowthRateConverges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3a790c4252e3568c98972af6bf87bdc95a685f4f941a8475a6ff77705010763e",
+      "source": {
+        "revision": "bf925990eaf3cdecc367b54957fb510a0a9a3ad0",
+        "path": "README.md",
+        "sha256": "176bec3e5c50b8942d82c4fef975aea7b5b19e982ac99d513e5407333fa750e0",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section I, item 5, unit distance graph paragraph, journal p. 27 (author’s copy p. 3), sentence conjecturing convergence of the roots to a constant greater than one",
+        "prior_credit": "Paul Erdős stated the conjecture in the cited 1981 article and credited Hadwiger and Nelson for the underlying coloring problem. The same passage credits Larman and Rogers for the exponential upper bound and Frankl and Wilson for the exponential lower bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $G_n$ be the graph on all points of $\\mathbb{R}^n$ in which two points are adjacent exactly when their Euclidean distance is $1$. Let $\\chi(G_n)$ be the least number of colors in a proper coloring of $G_n$. Erdős conjectured that the sequence $\\chi(G_n)^{1/n}$ converges to a real constant $c>1$ as $n\\to\\infty$. Prove or disprove this conjecture.",
+          "title": "The chromatic growth rate conjecture for Euclidean unit distance graphs (Erdős Problem 704)",
+          "value": "The target captures convergence of the growth rate for the chromatic number of the full Euclidean unit distance graph and includes Erdős’s strict lower bound on the limiting constant."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $G_n$ 为顶点集是整个 $\\mathbb{R}^n$ 的图，两点恰在欧氏距离为 $1$ 时相邻。用 $\\chi(G_n)$ 表示正常着色 $G_n$ 所需的最少颜色数。Erdős 猜测当 $n\\to\\infty$ 时，数列 $\\chi(G_n)^{1/n}$ 收敛到某个实常数 $c>1$。请证明或否证这一猜想。",
+          "title": "欧氏单位距离图色数的增长率猜想（Erdős 问题 704）",
+          "value": "这一目标刻画整个欧氏空间的单位距离图色数的增长率是否收敛，并保留 Erdős 对极限常数的严格下界。"
+        }
+      }
+    }
+  }
 }
