@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $G_n$ be the graph on all points of $\\mathbb{R}^n$ in which two points are adjacent exactly when their Euclidean distance is $1$.",
+      "id": "en-graph",
+      "lean_fragment": "let G (n : ℕ) : SimpleGraph (EuclideanSpace ℝ (Fin n)) :=\n  { Adj := fun x y => dist x y = 1\n    symm.symm x y := by simp [dist_comm] }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $G_n$ 为顶点集是整个 $\\mathbb{R}^n$ 的图，两点恰在欧氏距离为 $1$ 时相邻。",
+      "id": "zh-graph",
+      "lean_fragment": "let G (n : ℕ) : SimpleGraph (EuclideanSpace ℝ (Fin n)) :=\n  { Adj := fun x y => dist x y = 1\n    symm.symm x y := by simp [dist_comm] }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\chi(G_n)$ be the least number of colors in a proper coloring of $G_n$.",
+      "id": "en-colors",
+      "lean_fragment": "((G n).chromaticNumber.toNat : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "用 $\\chi(G_n)$ 表示正常着色 $G_n$ 所需的最少颜色数。",
+      "id": "zh-colors",
+      "lean_fragment": "((G n).chromaticNumber.toNat : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper coloring assigns different colors to any two points at distance $1$. Finite proper colorings exist in every dimension, and there is no measurability restriction.",
+      "id": "en-coloring-facts",
+      "lean_fragment": "((G n).chromaticNumber.toNat : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "正常着色给任意两个距离为 $1$ 的点分配不同颜色。每个维数都存在有限正常着色，着色函数不设可测性条件。",
+      "id": "zh-coloring-facts",
+      "lean_fragment": "((G n).chromaticNumber.toNat : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős conjectured that the sequence $\\chi(G_n)^{1/n}$ converges to a real constant $c>1$ as $n\\to\\infty$. Prove or disprove this conjecture.",
+      "id": "en-limit",
+      "lean_fragment": "∃ c : ℝ, 1 < c ∧\n  Filter.Tendsto\n    (fun n : ℕ => Real.rpow ((G n).chromaticNumber.toNat : ℝ) (1 / (n : ℝ)))\n    Filter.atTop (nhds c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős 猜测当 $n\\to\\infty$ 时，数列 $\\chi(G_n)^{1/n}$ 收敛到某个实常数 $c>1$。请证明或否证这一猜想。",
+      "id": "zh-limit",
+      "lean_fragment": "∃ c : ℝ, 1 < c ∧\n  Filter.Tendsto\n    (fun n : ℕ => Real.rpow ((G n).chromaticNumber.toNat : ℝ) (1 / (n : ℝ)))\n    Filter.atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4ca567960a93d9cfbfbfa29c7b01f077407a908",
+  "reading": {
+    "en": {
+      "contribution": "The formulation asks whether the roots of the ordinary chromatic numbers converge to a real constant strictly greater than one. It gives each dimension the entire Euclidean space as its vertex set.",
+      "credit": "Paul Erdős stated the conjecture in his 1981 Combinatorica article, Section I, item 5. He credited Hadwiger and Nelson for the coloring problem, Larman and Rogers for the exponential upper bound, and Frankl and Wilson for the exponential lower bound.",
+      "motivation": "The unit distance graph encodes how many colors are needed to color all of Euclidean space while separating pairs exactly one unit apart. A limit would give one exponential growth rate across dimensions.",
+      "statement": "For each positive integer $n$, let $G_n$ be the graph on all points of $\\mathbb{R}^n$ in which two points are adjacent exactly when their Euclidean distance is $1$. Let $\\chi(G_n)$ be the least number of colors in a proper coloring of $G_n$. Erdős conjectured that the sequence $\\chi(G_n)^{1/n}$ converges to a real constant $c>1$ as $n\\to\\infty$. Prove or disprove this conjecture.",
+      "title": "The chromatic growth rate conjecture for Euclidean unit distance graphs (Erdős Problem 704)"
+    },
+    "zh": {
+      "contribution": "题面将每一维的整个欧氏空间作为顶点集，询问普通图色数的根序列是否收敛到严格大于一的实常数。",
+      "credit": "Paul Erdős 在一九八一年的组合数学论文第一节第五项提出猜想。他把着色问题归功于 Hadwiger 和 Nelson，把指数上界归功于 Larman 和 Rogers，把指数下界归功于 Frankl 和 Wilson。",
+      "motivation": "给欧氏空间着色时，距离恰为一的点必须异色。若色数的根序列收敛，就能用一个统一的指数底数描述高维色数的增长。",
+      "statement": "对每个正整数 $n$，令 $G_n$ 为顶点集是整个 $\\mathbb{R}^n$ 的图，两点恰在欧氏距离为 $1$ 时相邻。用 $\\chi(G_n)$ 表示正常着色 $G_n$ 所需的最少颜色数。Erdős 猜测当 $n\\to\\infty$ 时，数列 $\\chi(G_n)^{1/n}$ 收敛到某个实常数 $c>1$。请证明或否证这一猜想。",
+      "title": "欧氏单位距离图色数的增长率猜想（Erdős 问题 704）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-003541-22CC-EuclideanUnitDistanceChromaticGrowthRateConverges",
+  "review_scope": {
+    "boundary_cases": "零维单点色数为一。Lean 总化的零分母只出现在首项，atTop 不受首项影响。正维中有实际单位距离边，极限门槛严格排除 c=1。",
+    "correspondence": {
+      "conclusion": "冻结命题是存在一个实 c 且 c>1 以及根序列趋于 c。命题和命题的否定分别对应证明和否证。",
+      "correspondence": "G 用 Fin n 个实坐标。Adj 等价于距离一。chromaticNumber.toNat 对各维有限色数保值。Real.rpow、atTop 和 nhds 组合给出实数极限。",
+      "definitions": "逐一核对全空间顶点、单位距离边、最小正常色数和实数根。中文采用同一对象和字母，Mathlib 图色数的有限值转为自然数再转为实数。",
+      "hypotheses": "维数按正整数，度量为通常欧氏度量。有限着色可从半开格剩余类构造，普通着色只要求相邻异色。",
+      "reviewer": "site-review-tM0oJKvtOetrXeIcp9SfQcPUIA-GKR4MNBLPuNW7qa4",
+      "scope": "审核针对 1981 年原文的收敛猜想。索引还询问估计和指数增长。指数界与特定值的否定作为有确切范围的外部成果引用。",
+      "source_statement": "独立读作者公开 PDF 第 3 页第一节第 5 项。Erdős 在全空间单位距离图定义后猜测色数的 n 次根趋于某个 c>1。"
+    },
+    "dependencies": "通过冻结题面、Lean 字节和管理响应核对提交与摘要。外部只读核对原论文、固定 Formal Conjectures 和相关界，站内证明状态取正式 CI 回执。",
+    "domains": "维数是自然数的正尾部，顶点是 EuclideanSpace ℝ (Fin n)，着色颜色数取最小有限自然数，极限和根均为实数。",
+    "nonvacuity": "立方格剩余类给出有限色板，单位向量和原点保证正维至少两色。既有上下指数界留下正宽度，收敛的确需要独立回答。",
+    "preparer": "site-publication-f4ca567960a93d9cfbfbfa29c7b01f077407a908",
+    "reviewer": "site-review-tM0oJKvtOetrXeIcp9SfQcPUIA-GKR4MNBLPuNW7qa4",
+    "source_sha256": "54d29bc5df91d6b0763a2f7e7793bf39e2e55dddc49df4c91968fe7b31496b42",
+    "target_digest": "3a790c4252e3568c98972af6bf87bdc95a685f4f941a8475a6ff77705010763e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section I, item 5, unit distance graph paragraph, journal p. 27 (author’s copy p. 3), sentence conjecturing convergence of the roots to a constant greater than one",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the conjecture in the cited 1981 article and credited Hadwiger and Nelson for the underlying coloring problem. The same passage credits Larman and Rogers for the exponential upper bound and Frankl and Wilson for the exponential lower bound.",
+    "revision": "f4ca567960a93d9cfbfbfa29c7b01f077407a908",
+    "sha256": "54d29bc5df91d6b0763a2f7e7793bf39e2e55dddc49df4c91968fe7b31496b42"
+  },
+  "source_digest": "54d29bc5df91d6b0763a2f7e7793bf39e2e55dddc49df4c91968fe7b31496b42",
+  "sources": {
+    "README.md": {
+      "sha256": "54d29bc5df91d6b0763a2f7e7793bf39e2e55dddc49df4c91968fe7b31496b42"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet G (n : ℕ) : SimpleGraph (EuclideanSpace ℝ (Fin n)) :=\n  { Adj := fun x y => dist x y = 1\n    symm.symm x y := by simp [dist_comm] }\n∃ c : ℝ, 1 < c ∧\n  Filter.Tendsto\n    (fun n : ℕ => Real.rpow ((G n).chromaticNumber.toNat : ℝ) (1 / (n : ℝ)))\n    Filter.atTop (nhds c)\n)\n",
+    "state": "preparing",
+    "target_digest": "3a790c4252e3568c98972af6bf87bdc95a685f4f941a8475a6ff77705010763e"
+  },
+  "target_id": "proposition"
+}
